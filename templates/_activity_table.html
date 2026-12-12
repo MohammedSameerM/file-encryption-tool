@@ -1,0 +1,27 @@
+{% if operations %}
+<div class="table-responsive">
+  <table class="table table-hover align-middle mb-0">
+    <thead>
+      <tr><th>Operation</th><th>File</th><th>Size</th><th>Status</th><th>Date</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for op in operations %}
+      <tr>
+        <td><span class="badge {{ 'text-bg-primary' if op.operation_type == 'Encrypt' else 'text-bg-info' }}">{{ op.operation_type }}</span></td>
+        <td class="text-break">{{ op.original_filename }}</td>
+        <td>{{ op.file_size|filesize }}</td>
+        <td><span class="badge {{ 'text-bg-success' if op.operation_status == 'Success' else 'text-bg-danger' }}">{{ op.operation_status }}</span></td>
+        <td class="text-nowrap">{{ op.created_at }}</td>
+        <td class="text-end">
+          {% if op.operation_status == 'Success' and op.output_filename %}
+          <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('download', op_id=op.id) }}">Download</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="text-secondary p-3 mb-0">No activity yet. Encrypt or decrypt a file to see it here.</p>
+{% endif %}
