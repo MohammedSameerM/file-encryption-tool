@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Decrypt File{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8 col-xl-7">
+    <h1 class="h3 mb-1">File Decryption</h1>
+    <p class="text-secondary mb-4">Select an encrypted (.enc) file and enter the password used to encrypt it.</p>
+
+    {% if result %}
+    <div class="alert alert-success d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div><strong>Decryption successful.</strong> The original file <strong>{{ result.original_filename }}</strong> was restored unchanged.</div>
+      <a class="btn btn-success btn-sm" href="{{ url_for('download', op_id=result.id) }}">Save decrypted file</a>
+    </div>
+    {% endif %}
+
+    <div class="card app-card">
+      <div class="card-body p-4">
+        <form method="post" enctype="multipart/form-data" novalidate>
+          <div class="mb-4">
+            <label for="file" class="form-label fw-semibold">Select encrypted file</label>
+            <div class="dropzone" data-dropzone>
+              <input class="form-control" type="file" id="file" name="file" accept=".enc">
+              <div class="small text-secondary mt-2">Drag and drop a .enc file here, or choose one.</div>
+              <div class="small fw-semibold mt-1" data-filename>No file selected</div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="password" class="form-label fw-semibold">Password</label>
+            <div class="input-group">
+              <input type="password" class="form-control" id="password" name="password"
+                     placeholder="Enter the original password" autocomplete="current-password">
+              <button class="btn btn-outline-secondary" type="button" data-toggle-password="password">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 py-2">Decrypt File</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
