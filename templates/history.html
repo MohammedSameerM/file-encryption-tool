@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Operation History{% endblock %}
+{% block content %}
+<h1 class="h3 mb-1">Operation History</h1>
+<p class="text-secondary mb-4">Every encryption and decryption attempt, newest first.</p>
+<div class="card app-card">
+  {% include "_activity_table.html" %}
+</div>
+{% endblock %}
