@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+  <div>
+    <h1 class="h3 mb-1">Dashboard</h1>
+    <p class="text-secondary mb-0">Basic encryption and decryption statistics</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-primary" href="{{ url_for('encrypt_page') }}">Encrypt File</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('decrypt_page') }}">Decrypt File</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-sm-6">
+    <div class="card app-card h-100"><div class="card-body">
+      <div class="text-secondary small">Total files encrypted</div>
+      <div class="stat-value">{{ stats.encrypted }}</div>
+    </div></div>
+  </div>
+  <div class="col-sm-6">
+    <div class="card app-card h-100"><div class="card-body">
+      <div class="text-secondary small">Total files decrypted</div>
+      <div class="stat-value">{{ stats.decrypted }}</div>
+    </div></div>
+  </div>
+</div>
+
+<div class="card app-card">
+  <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+    <span class="fw-semibold">Recent activities</span>
+    <a class="small" href="{{ url_for('history') }}">View full history</a>
+  </div>
+  {% include "_activity_table.html" %}
+</div>
+{% endblock %}
