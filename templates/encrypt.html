@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Encrypt File{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8 col-xl-7">
+    <h1 class="h3 mb-1">File Encryption</h1>
+    <p class="text-secondary mb-4">Choose a file, enter a strong password, and encrypt it with AES-256-GCM.</p>
+
+    {% if result %}
+    <div class="alert alert-success d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div><strong>Encryption successful.</strong> {{ result.original_filename }} ({{ result.file_size|filesize }}) is now encrypted.</div>
+      <a class="btn btn-success btn-sm" href="{{ url_for('download', op_id=result.id) }}">Download encrypted file</a>
+    </div>
+    {% endif %}
+
+    <div class="card app-card">
+      <div class="card-body p-4">
+        <form method="post" enctype="multipart/form-data" novalidate>
+          <div class="mb-4">
+            <label for="file" class="form-label fw-semibold">Select file to encrypt</label>
+            <div class="dropzone" data-dropzone>
+              <input class="form-control" type="file" id="file" name="file" accept="{{ allowed_accept }}">
+              <div class="small text-secondary mt-2">Drag and drop a file here, or choose one.</div>
+              <div class="small text-secondary">Allowed types: {{ allowed_accept|replace(',', ', ') }}</div>
+              <div class="small fw-semibold mt-1" data-filename>No file selected</div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label fw-semibold">Encryption password</label>
+            <div class="input-group">
+              <input type="password" class="form-control" id="password" name="password"
+                     placeholder="Enter a strong password (min 8 characters)" autocomplete="new-password">
+              <button class="btn btn-outline-secondary" type="button" data-toggle-password="password">Show</button>
+            </div>
+            <div class="form-text">Use letters, numbers and symbols. This password is required to decrypt the file.</div>
+          </div>
+
+          <div class="mb-4">
+            <label for="confirm_password" class="form-label fw-semibold">
+              Confirm password <span class="text-secondary fw-normal">(optional)</span>
+            </label>
+            <input type="password" class="form-control" id="confirm_password" name="confirm_password" autocomplete="new-password">
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 py-2">Encrypt File</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
